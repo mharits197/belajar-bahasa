@@ -33,7 +33,7 @@ Tidak ada database, PHP, maupun runtime Node di produksi.
 |---|---|
 | Server | A10 `harits@192.168.18.11` (fallback Tailscale `100.104.151.24`) |
 | Path repo di server | `/home/harits/belajar-bahasa` |
-| Domain | `bahasa.harits.web.id` |
+| Domain | `belajar.harits.web.id` |
 | Zone Cloudflare | `harits.web.id` |
 | Port host | `127.0.0.1:8085` -> container `:8080` |
 | Tunnel | `a10-homelab` `fe53b497-3d4d-422a-a311-294feba2e513` |
@@ -67,14 +67,14 @@ Ingress di repo `home-server/stack/a10/cloudflared/config.yml` **dan**
 `/etc/cloudflared/config.yml`: keduanya harus sama.
 
 ```yaml
-  - hostname: bahasa.harits.web.id
+  - hostname: belajar.harits.web.id
     service: http://localhost:8085
 ```
 
 ```bash
 sudo install -m 600 stack/a10/cloudflared/config.yml /etc/cloudflared/config.yml
 sudo systemctl restart cloudflared
-TUNNEL_ORIGIN_CERT=$HOME/.cloudflared/cert.pem cloudflared tunnel route dns a10-homelab bahasa.harits.web.id
+TUNNEL_ORIGIN_CERT=$HOME/.cloudflared/cert.pem cloudflared tunnel route dns a10-homelab belajar.harits.web.id
 ```
 
 Restart cloudflared memutus semua hostname beberapa detik. Halaman publik ini tidak
@@ -109,8 +109,8 @@ Tidak ada migrasi atau data yang perlu dipulihkan: rollback kode = rollback penu
 
 ## Selesai bila
 
-- [ ] `https://bahasa.harits.web.id/` -> 200
-- [ ] `https://bahasa.harits.web.id/ja/` menampilkan peta kurikulum
+- [ ] `https://belajar.harits.web.id/` -> 200
+- [ ] `https://belajar.harits.web.id/ja/` menampilkan peta kurikulum
 - [ ] `docker compose ps` healthy
 - [ ] log 2 menit terakhir tanpa error
 - [ ] hostname lain (`foto`, `files`, `film`, `dn`, `smpalfalah`) tetap 200
