@@ -1,0 +1,9 @@
+.git
+.gitignore
+.superpowers
+node_modules
+out
+.next
+.env*
+docs
+README.md

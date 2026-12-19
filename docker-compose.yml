@@ -1,0 +1,34 @@
+name: belajar-bahasa
+services:
+  app:
+    build: .
+    image: belajar-bahasa:local
+    container_name: belajar-bahasa
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8085:8080"
+    networks: [belajar-bahasa]
+    mem_limit: 64m
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETGID, SETUID]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  belajar-bahasa:
+    name: belajar-bahasa
