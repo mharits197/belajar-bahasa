@@ -8,6 +8,8 @@ export type Source = {
   title: string;
   channel: string;
   accessed: string;
+  /** false = video mematikan embed; tampilkan tautan saja. */
+  embed?: boolean;
 };
 
 export type Exercise =

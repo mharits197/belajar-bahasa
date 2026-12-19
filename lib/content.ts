@@ -28,12 +28,19 @@ export function parseFrontmatter(raw: string): { data: unknown; body: string } {
 
 const isNonEmptyString = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
 
+export function containsPlaceholder(text: string): boolean {
+  return PLACEHOLDER.test(text);
+}
+
 function validateSource(value: unknown, where: string, errors: string[]): void {
   if (!isObject(value)) {
     errors.push(`${where}: source must be an object`);
     return;
   }
   if (value.kind !== "youtube") errors.push(`${where}: source kind must be "youtube"`);
+  if (value.embed !== undefined && typeof value.embed !== "boolean") {
+    errors.push(`${where}: source embed must be a boolean`);
+  }
   for (const field of ["url", "title", "channel", "accessed"] as const) {
     if (!isNonEmptyString(value[field])) errors.push(`${where}: source missing ${field}`);
   }
@@ -76,6 +83,11 @@ function validateExercise(value: unknown, where: string, errors: string[]): void
         !pairs.every((p) => Array.isArray(p) && p.length === 2 && p.every(isNonEmptyString))
       ) {
         errors.push(`${where}: pairs must be at least 2 [left, right] string pairs`);
+        break;
+      }
+      const lefts = pairs.map(([left]) => left as string);
+      if (new Set(lefts).size !== lefts.length) {
+        errors.push(`${where}: duplicate left key in pairs`);
       }
       break;
     }
@@ -150,8 +162,9 @@ export function listLessons(lang: Lang): Lesson[] {
     if (seen.has(slug)) throw new Error(`${lang}: duplicate lesson slug "${slug}" (${file})`);
     seen.add(slug);
 
-    const { data } = parseFrontmatter(fs.readFileSync(file, "utf8"));
+    const { data, body } = parseFrontmatter(fs.readFileSync(file, "utf8"));
     const errors = validateLesson(data, slug);
+    if (containsPlaceholder(body)) errors.push(`${slug}: body contains placeholder text`);
     if (errors.length > 0) {
       throw new Error(`Invalid lesson frontmatter:\n${errors.join("\n")}\n(file: ${file})`);
     }
@@ -159,6 +172,18 @@ export function listLessons(lang: Lang): Lesson[] {
   });
 
   return lessons.sort((a, b) => a.unit - b.unit || a.order - b.order || a.slug.localeCompare(b.slug));
+}
+
+export function duplicateOrderErrors(lessons: Lesson[]): string[] {
+  const seen = new Map<string, string>();
+  const errors: string[] = [];
+  for (const lesson of lessons) {
+    const key = `${lesson.unit}:${lesson.order}`;
+    const owner = seen.get(key);
+    if (owner) errors.push(`${lesson.slug}: unit ${lesson.unit} order ${lesson.order} already used by ${owner}`);
+    else seen.set(key, lesson.slug);
+  }
+  return errors;
 }
 
 export function getLesson(lang: Lang, slug: string): { lesson: Lesson; body: string } | null {

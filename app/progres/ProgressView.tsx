@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   emptyProgress,
   exportProgress,
+  hasProgress,
   importProgress,
   readProgress,
   writeProgress,
@@ -40,7 +41,7 @@ export function ProgressView() {
 
   function onImport() {
     const next = importProgress(importText);
-    if (Object.keys(next.lessons).length === 0 && next.exams.length === 0) {
+    if (!hasProgress(next)) {
       setMessage("Teks itu tidak berisi data progres yang dikenali.");
       return;
     }

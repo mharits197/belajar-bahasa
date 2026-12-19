@@ -8,7 +8,7 @@ export function VideoEmbed({ source }: { source: Source }) {
   const [playing, setPlaying] = useState(false);
   const id = youtubeId(source.url);
 
-  if (!id) {
+  if (!id || source.embed === false) {
     return (
       <p className="sources">
         <a href={source.url} rel="noopener noreferrer" target="_blank">

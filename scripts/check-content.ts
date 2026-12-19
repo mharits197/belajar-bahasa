@@ -1,4 +1,4 @@
-import { listExams, listLessons } from "../lib/content";
+import { listExams, listLessons, duplicateOrderErrors } from "../lib/content";
 import type { Lang } from "../lib/types";
 
 const LANGS: Lang[] = ["ja", "en"];
@@ -9,7 +9,9 @@ const errors: string[] = [];
 
 for (const lang of LANGS) {
   try {
-    lessonCount += listLessons(lang).length;
+    const lessons = listLessons(lang);
+    lessonCount += lessons.length;
+    errors.push(...duplicateOrderErrors(lessons));
   } catch (error) {
     errors.push(`[${lang}] lessons: ${(error as Error).message}`);
   }

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateLesson, parseFrontmatter, slugFromFile } from "./content";
+import { containsPlaceholder, duplicateOrderErrors, validateLesson, parseFrontmatter, slugFromFile } from "./content";
 
 const valid = {
   title: "Hiragana: あ い う え お",
@@ -56,4 +56,44 @@ test("parseFrontmatter splits yaml and body", () => {
 test("slugFromFile strips numeric ordering prefixes", () => {
   assert.equal(slugFromFile("/content/ja/01-kana/02-hiragana-k-row.mdx"), "hiragana-k-row");
   assert.equal(slugFromFile("/content/ja/01-kana/hiragana-vokal.mdx"), "hiragana-vokal");
+});
+
+test("validateLesson rejects duplicate match left keys", () => {
+  const errors = validateLesson(
+    {
+      ...valid,
+      exercises: [
+        {
+          kind: "match",
+          prompt: "?",
+          pairs: [
+            ["あ", "a"],
+            ["あ", "i"],
+          ],
+        },
+      ],
+    },
+    "x",
+  );
+  assert.ok(errors.some((e) => e.includes("duplicate")));
+});
+
+test("containsPlaceholder flags TODO inside the body", () => {
+  assert.equal(containsPlaceholder("belajar あ\nTODO: isi nanti"), true);
+  assert.equal(containsPlaceholder("belajar あ"), false);
+});
+
+test("duplicateOrderErrors flags lessons sharing unit and order", () => {
+  const lesson = (slug: string, order: number) => ({
+    ...valid,
+    level: "N5" as const,
+    type: "reading" as const,
+    slug,
+    order,
+    unit: 1,
+    lang: "ja" as const,
+    file: `${slug}.mdx`,
+  });
+  assert.equal(duplicateOrderErrors([lesson("a", 1), lesson("b", 2)]).length, 0);
+  assert.equal(duplicateOrderErrors([lesson("a", 1), lesson("b", 1)]).length, 1);
 });

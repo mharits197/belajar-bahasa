@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { emptyProgress, parseProgress, toggleLesson, recordDrill, importProgress } from "./progress";
+import { emptyProgress, hasProgress, parseProgress, toggleLesson, recordDrill, importProgress } from "./progress";
 
 test("parseProgress falls back to empty on corrupt or foreign data", () => {
   assert.deepEqual(parseProgress("{not json"), emptyProgress());
@@ -29,4 +29,22 @@ test("recordDrill keeps the latest score per drill", () => {
 
 test("importProgress returns empty progress for garbage", () => {
   assert.deepEqual(importProgress("bukan json"), emptyProgress());
+});
+
+test("parseProgress rejects nested malformed entries", () => {
+  assert.deepEqual(
+    parseProgress(JSON.stringify({ v: 1, lessons: { a: null }, drills: {}, exams: [] })),
+    emptyProgress(),
+  );
+  assert.deepEqual(
+    parseProgress(
+      JSON.stringify({ v: 1, lessons: {}, drills: { d: {} }, exams: [{ level: "N5" }] }),
+    ),
+    emptyProgress(),
+  );
+});
+
+test("hasProgress sees drills-only progress", () => {
+  assert.equal(hasProgress(emptyProgress()), false);
+  assert.equal(hasProgress(recordDrill(emptyProgress(), "d", 1, 2, "2026-12-19T10:00:00.000Z")), true);
 });

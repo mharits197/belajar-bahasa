@@ -14,6 +14,27 @@ export function emptyProgress(): Progress {
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+const isTimestamp = (value: unknown): value is string => typeof value === "string";
+
+const isLessonEntry = (value: unknown): boolean =>
+  isObject(value) && typeof value.done === "boolean" && isTimestamp(value.at);
+
+const isDrillEntry = (value: unknown): boolean =>
+  isObject(value) &&
+  Number.isInteger(value.correct) &&
+  Number.isInteger(value.total) &&
+  isTimestamp(value.at);
+
+const isExamEntry = (value: unknown): boolean =>
+  isObject(value) &&
+  typeof value.level === "string" &&
+  Number.isInteger(value.score) &&
+  Number.isInteger(value.total) &&
+  isTimestamp(value.at);
+
+const allEntries = (value: unknown, check: (entry: unknown) => boolean): boolean =>
+  isObject(value) && Object.values(value).every(check);
+
 export function parseProgress(raw: string | null): Progress {
   if (!raw) return emptyProgress();
 
@@ -25,11 +46,19 @@ export function parseProgress(raw: string | null): Progress {
   }
 
   if (!isObject(data) || data.v !== 1) return emptyProgress();
-  if (!isObject(data.lessons) || !isObject(data.drills) || !Array.isArray(data.exams)) {
-    return emptyProgress();
-  }
+  if (!allEntries(data.lessons, isLessonEntry)) return emptyProgress();
+  if (!allEntries(data.drills, isDrillEntry)) return emptyProgress();
+  if (!Array.isArray(data.exams) || !data.exams.every(isExamEntry)) return emptyProgress();
 
   return data as Progress;
+}
+
+export function hasProgress(progress: Progress): boolean {
+  return (
+    Object.keys(progress.lessons).length > 0 ||
+    Object.keys(progress.drills).length > 0 ||
+    progress.exams.length > 0
+  );
 }
 
 export function toggleLesson(progress: Progress, id: string, at: string): Progress {
