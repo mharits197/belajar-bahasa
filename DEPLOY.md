@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Slug | `belajar-bahasa` |
-| Repo | `<ISI URL GIT>` branch `main` |
+| Repo | `https://github.com/mharits197/belajar-bahasa` branch `main` |
 | Stack | Next.js 16.5.3 static export (`out/`) + nginx |
 | Image app | `belajar-bahasa:local` (build lokal dari `Dockerfile`) |
 | Network docker | `belajar-bahasa` |
