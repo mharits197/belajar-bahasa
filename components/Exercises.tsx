@@ -47,7 +47,7 @@ export function Exercises({ items, drillId }: { items: Exercise[]; drillId: stri
         {items.map((exercise, index) => {
           const ok = results[index];
           return (
-            <li key={exercise.prompt}>
+            <li key={index}>
               <ExerciseItem
                 exercise={exercise}
                 index={index}

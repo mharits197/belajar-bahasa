@@ -42,15 +42,21 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const sources = lesson.sources ?? [];
 
   return (
-    <article className="lesson">
-      <p className="muted">
-        <Link href="/ja">Jepang N5</Link> · Unit {lesson.unit} · {lesson.type} ·{" "}
-        {lesson.estimateMin} menit
-      </p>
-      <h1>{lesson.title}</h1>
+    <article className="bento lesson">
+      <div className="card span-12">
+        <div className="chip-row">
+          <span className="chip">Unit {lesson.unit}</span>
+          <span className="chip">{lesson.type}</span>
+          <span className="chip">{lesson.estimateMin} menit</span>
+          <Link className="chip" href="/ja">
+            Jepang N5
+          </Link>
+        </div>
+        <h1>{lesson.title}</h1>
+      </div>
 
       {lesson.objectives.length > 0 && (
-        <section className="card">
+        <section className="card span-12">
           <h2>Tujuan</h2>
           <ul>
             {lesson.objectives.map((objective) => (
@@ -60,17 +66,25 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         </section>
       )}
 
-      <div className="prose">{content}</div>
+      <div className="card span-12">
+        <div className="prose">{content}</div>
+      </div>
 
-      <Exercises items={lesson.exercises ?? []} drillId={lesson.slug} />
-      <LessonDone slug={lesson.slug} />
+      <section className="card span-12">
+        <Exercises items={lesson.exercises ?? []} drillId={lesson.slug} />
+        <LessonDone slug={lesson.slug} />
+      </section>
 
-      {sources.map((source) => (
-        <VideoEmbed key={source.url} source={source} />
-      ))}
-      <LessonSources sources={sources} />
+      {sources.length > 0 && (
+        <section className="card span-12">
+          {sources.map((source) => (
+            <VideoEmbed key={source.url} source={source} />
+          ))}
+          <LessonSources sources={sources} />
+        </section>
+      )}
 
-      <nav className="lesson-nav">
+      <nav className="lesson-nav span-12">
         {previous ? <Link href={`/ja/${previous.slug}/`}>← {previous.title}</Link> : <span />}
         {next ? <Link href={`/ja/${next.slug}/`}>{next.title} →</Link> : <span />}
       </nav>

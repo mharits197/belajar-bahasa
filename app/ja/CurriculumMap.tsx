@@ -20,25 +20,32 @@ export function CurriculumMap({ units }: { units: Unit[] }) {
 
   return (
     <>
-      <p className="muted">
-        {done} dari {total} pelajaran selesai. Semua unit terbuka — urutan di bawah
-        anjuran, bukan syarat.
-      </p>
+      <div className="card span-12">
+        <p className="stat">
+          {done} / {total}
+        </p>
+        <p className="muted">
+          pelajaran selesai. Semua unit terbuka — urutan di bawah anjuran, bukan
+          syarat.
+        </p>
+      </div>
 
       {units.map((unit) => (
-        <section key={unit.unit} className="card">
-          <h2>Unit {unit.unit}</h2>
-          <ol>
+        <section key={unit.unit} className="card span-6">
+          <span className="chip">Unit {unit.unit}</span>
+          <ul className="lesson-list">
             {unit.lessons.map((lesson) => (
               <li key={lesson.slug}>
-                <Link href={`/ja/${lesson.slug}/`}>{lesson.title}</Link>{" "}
-                <span className="muted">
+                <Link href={`/ja/${lesson.slug}/`}>
                   {progress.lessons[lesson.slug]?.done ? "✔ " : ""}
+                  {lesson.title}
+                </Link>
+                <span className="muted">
                   {lesson.type} · {lesson.estimateMin} menit
                 </span>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
       ))}
     </>

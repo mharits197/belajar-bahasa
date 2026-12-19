@@ -10,15 +10,21 @@ export default function JapanesePage() {
   const units = groupByUnit(listLessons("ja"));
 
   return (
-    <>
-      <h1>Jepang — JLPT N5</h1>
-      <p className="muted">
-        Mulai dari kana, lalu kosakata, tata bahasa, dan latihan ujian berformat N5.
-      </p>
+    <div className="bento">
+      <div className="card span-8">
+        <span className="chip">JLPT N5</span>
+        <h1>Jepang</h1>
+        <p className="muted">
+          Mulai dari kana, lalu kosakata, tata bahasa, dan latihan ujian berformat N5.
+        </p>
+      </div>
+
+      <Link href="/ja/ujian/n5/" className="card span-4">
+        <h2>Latihan ujian N5</h2>
+        <p className="muted">10 soal mini, dinilai langsung.</p>
+      </Link>
+
       <CurriculumMap units={units} />
-      <p className="card">
-        <Link href="/ja/ujian/n5/">Latihan ujian N5</Link>
-      </p>
-    </>
+    </div>
   );
 }
