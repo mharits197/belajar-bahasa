@@ -115,3 +115,69 @@ main {
   border-left: 3px solid var(--accent);
   color: var(--muted);
 }
+
+.lesson h1 {
+  margin-bottom: 0.5rem;
+}
+
+.video {
+  margin: 1.5rem 0;
+}
+
+.video iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.video-thumb {
+  display: block;
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.video-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.video-play {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.6rem;
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--fg);
+  font-size: 0.95rem;
+}
+
+.video figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.sources {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+.sources h2 {
+  font-size: 1.1rem;
+}
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+

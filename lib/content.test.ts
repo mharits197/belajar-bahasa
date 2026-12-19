@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateLesson, parseFrontmatter } from "./content";
+import { validateLesson, parseFrontmatter, slugFromFile } from "./content";
 
 const valid = {
   title: "Hiragana: あ い う え お",
@@ -51,4 +51,9 @@ test("parseFrontmatter splits yaml and body", () => {
   const { data, body } = parseFrontmatter("---\ntitle: Halo\n---\n# Isi\n");
   assert.equal((data as { title: string }).title, "Halo");
   assert.equal(body.trim(), "# Isi");
+});
+
+test("slugFromFile strips numeric ordering prefixes", () => {
+  assert.equal(slugFromFile("/content/ja/01-kana/02-hiragana-k-row.mdx"), "hiragana-k-row");
+  assert.equal(slugFromFile("/content/ja/01-kana/hiragana-vokal.mdx"), "hiragana-vokal");
 });

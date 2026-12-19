@@ -139,10 +139,14 @@ function walk(dir: string): string[] {
   });
 }
 
+export function slugFromFile(file: string): string {
+  return path.basename(file, ".mdx").replace(/^\d+-/, "");
+}
+
 export function listLessons(lang: Lang): Lesson[] {
   const seen = new Set<string>();
   const lessons = walk(contentRoot(lang)).map((file) => {
-    const slug = path.basename(file, ".mdx");
+    const slug = slugFromFile(file);
     if (seen.has(slug)) throw new Error(`${lang}: duplicate lesson slug "${slug}" (${file})`);
     seen.add(slug);
 
