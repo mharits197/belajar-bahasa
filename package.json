@@ -1,0 +1,28 @@
+{
+  "name": "belajar-bahasa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "npx serve out",
+    "test": "node --import tsx --test \"lib/**/*.test.ts\"",
+    "check:content": "node --import tsx scripts/check-content.ts"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "next-mdx-remote": "6.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remark-gfm": "4.0.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
