@@ -1,0 +1,76 @@
+{
+  "level": "N5",
+  "durationMin": 10,
+  "questions": [
+    {
+      "id": "m1",
+      "section": "moji-goi",
+      "prompt": "Apa arti あさ?",
+      "choices": ["pagi", "siang", "malam", "sore"],
+      "answer": 0
+    },
+    {
+      "id": "m2",
+      "section": "moji-goi",
+      "prompt": "Apa arti ひる?",
+      "choices": ["pagi", "siang", "malam", "kemarin"],
+      "answer": 1
+    },
+    {
+      "id": "m3",
+      "section": "moji-goi",
+      "prompt": "Apa arti くつ?",
+      "choices": ["topi", "sepatu", "tas", "kaus kaki"],
+      "answer": 1
+    },
+    {
+      "id": "m4",
+      "section": "moji-goi",
+      "prompt": "Apa arti かさ?",
+      "choices": ["payung", "kursi", "meja", "pintu"],
+      "answer": 0
+    },
+    {
+      "id": "m5",
+      "section": "moji-goi",
+      "prompt": "Apa arti みず?",
+      "choices": ["api", "tanah", "air", "udara"],
+      "answer": 2
+    },
+    {
+      "id": "m6",
+      "section": "moji-goi",
+      "prompt": "Apa arti ねこ?",
+      "choices": ["anjing", "kucing", "burung", "ikan"],
+      "answer": 1
+    },
+    {
+      "id": "b1",
+      "section": "bunpou-dokkai",
+      "prompt": "わたし ＿ がくせい です。",
+      "choices": ["は", "を", "に", "で"],
+      "answer": 0
+    },
+    {
+      "id": "b2",
+      "section": "bunpou-dokkai",
+      "prompt": "これ ＿ ください。",
+      "choices": ["は", "が", "を", "へ"],
+      "answer": 2
+    },
+    {
+      "id": "b3",
+      "section": "bunpou-dokkai",
+      "prompt": "あした にほん ＿ いきます。",
+      "choices": ["を", "が", "に", "は"],
+      "answer": 2
+    },
+    {
+      "id": "b4",
+      "section": "bunpou-dokkai",
+      "prompt": "まいにち にほんご ＿ べんきょうします。",
+      "choices": ["を", "に", "で", "へ"],
+      "answer": 0
+    }
+  ]
+}
