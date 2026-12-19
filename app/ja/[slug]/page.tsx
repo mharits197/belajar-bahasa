@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
+import { Exercises } from "@/components/Exercises";
+import { LessonDone } from "@/components/LessonDone";
 import { LessonSources } from "@/components/LessonSources";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { getLesson, listLessons } from "@/lib/content";
@@ -59,6 +61,9 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
       )}
 
       <div className="prose">{content}</div>
+
+      <Exercises items={lesson.exercises ?? []} drillId={lesson.slug} />
+      <LessonDone slug={lesson.slug} />
 
       {sources.map((source) => (
         <VideoEmbed key={source.url} source={source} />
