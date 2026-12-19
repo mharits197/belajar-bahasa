@@ -549,3 +549,226 @@ a:focus-visible {
     transition: none !important;
   }
 }
+
+/* --- skin: clay + brutalist --- */
+
+:root {
+  --ink: #12283f;
+  --hard: 7px 7px 0 var(--ink);
+  --hard-sm: 4px 4px 0 var(--ink);
+  --hard-xs: 3px 3px 0 var(--ink);
+  --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, monospace;
+}
+
+body {
+  background-image:
+    linear-gradient(rgba(63, 127, 208, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 127, 208, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-attachment: fixed;
+}
+
+h1 {
+  letter-spacing: -0.02em;
+}
+
+.site-header .brand {
+  font-family: var(--mono);
+  letter-spacing: -0.03em;
+}
+
+.site-header .brand::before {
+  content: "あ";
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--hard-xs);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.site-header nav a,
+.site-footer a {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.site-header nav a {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--hard-xs);
+  padding: 0.35rem 0.75rem;
+}
+
+.site-header nav a:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translate(-1px, -1px);
+  box-shadow: var(--hard-sm);
+}
+
+.card {
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: var(--hard);
+}
+
+a.card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+a.card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.chip {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: var(--hard-xs);
+  color: var(--ink);
+}
+
+a.chip:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.card-lead {
+  letter-spacing: -0.02em;
+}
+
+.stat {
+  font-family: var(--mono);
+  letter-spacing: -0.04em;
+}
+
+button {
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+  box-shadow: var(--hard-sm);
+  background: var(--accent);
+  color: #fff;
+}
+
+button:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+button:disabled {
+  background: #dbe8f7;
+  color: var(--muted);
+  border-color: var(--muted);
+  box-shadow: var(--hard-xs);
+}
+
+input[type="text"],
+select,
+textarea {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.lesson-list li {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.prose table {
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--hard-sm);
+}
+
+.prose th {
+  background: var(--chip);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--ink);
+}
+
+.prose th,
+.prose td {
+  border-bottom: 1px solid rgba(18, 40, 63, 0.25);
+}
+
+.prose blockquote {
+  border: 2px solid var(--ink);
+  border-left-width: 8px;
+  border-radius: 8px;
+  box-shadow: none;
+  color: var(--fg);
+}
+
+.video iframe,
+.video-thumb {
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--hard-sm);
+}
+
+.exercise .choice {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.exercise .choice:hover {
+  background: var(--chip);
+}
+
+.lesson-nav a {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.prose a,
+.lesson-list a,
+.lesson-nav a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
